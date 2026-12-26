@@ -229,12 +229,6 @@ class SkillsClient(
         return SkillFile(uri, content.mimeType, bytes, markdown, verified, frontmatter, body)
     }
 
-    private fun decodeBlob(uri: String, blob: String): ByteArray = try {
-        Base64.withPadding(Base64.PaddingOption.PRESENT_OPTIONAL).decode(blob.filterNot { it.isWhitespace() })
-    } catch (e: IllegalArgumentException) {
-        throw invalidResult("resources/read returned an invalid base64 blob for $uri", e)
-    }
-
     private fun parse(uri: String, markdown: String): Pair<JsonObject, String> = try {
         val parts = splitFrontmatter(markdown)
         val frontmatter = parseFrontmatter?.invoke(parts.yaml) ?: parseFrontmatter(parts.yaml, firstLine = 2)
@@ -259,7 +253,7 @@ class SkillsClient(
         return ttl to scope
     }
 
-    private fun invalidResult(message: String, cause: Throwable? = null) = McpSdkException(SdkErrorCode.InvalidResult, message, cause = cause)
+    private fun invalidResult(message: String) = McpSdkException(SdkErrorCode.InvalidResult, message)
 
     private fun unsupported(method: String) =
         McpSdkException(SdkErrorCode.CapabilityNotSupported, "The server does not support $method of the $ID extension")
@@ -370,4 +364,10 @@ private fun differences(entry: JsonElement?, parsed: JsonElement?, path: String 
     // 数字按值比较：JSON 的 1.0 与 YAML 的 1 相同
     val same = entry == parsed || entry.numberOrNull != null && entry.numberOrNull == parsed.numberOrNull
     return if (same) emptyList() else listOf("${path.ifEmpty { "(frontmatter)" }}: the entry has ${entry ?: "nothing"}, SKILL.md has ${parsed ?: "nothing"}")
+}
+
+internal fun decodeBlob(uri: String, blob: String): ByteArray = try {
+    Base64.withPadding(Base64.PaddingOption.PRESENT_OPTIONAL).decode(blob.filterNot { it.isWhitespace() })
+} catch (e: IllegalArgumentException) {
+    throw McpSdkException(SdkErrorCode.InvalidResult, "resources/read returned an invalid base64 blob for $uri", cause = e)
 }

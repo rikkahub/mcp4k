@@ -9,7 +9,7 @@
 - 协议：`2024-10-07` 至 `2025-11-25`（`initialize` 握手），以及 `2026-07-28`（`server/discover`）
 - 传输：Streamable HTTP、旧版 HTTP+SSE、stdio（仅 JVM）、进程内
 - 授权：OAuth 2.1 授权码 + PKCE、动态注册、客户端 ID 元数据文档、`client_credentials`、`private_key_jwt`、Cross-App Access、DPoP
-- 扩展：Tasks、Skills、Events（轮询、推送、webhook）
+- 扩展：Tasks、Skills、Events（轮询、推送、webhook）、MCP Apps，用法见 [EXT.md](EXT.md)
 
 ## 安装
 
