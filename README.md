@@ -130,3 +130,7 @@ for (skill in skills.list().skills) println(skills.read(skill).body)
 npx @modelcontextprotocol/conformance@0.2.0-alpha.12 client --suite all \
   --command 'java -jar build/tasks/_conformance_executableJarJvm/conformance-jvm-executable.jar'
 ```
+
+## 许可证
+
+[Apache License 2.0](LICENSE)。本项目参考了 MCP TypeScript SDK，相关声明见 [NOTICE](NOTICE)。
