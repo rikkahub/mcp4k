@@ -8,6 +8,25 @@
 - 授权：OAuth 2.1 授权码 + PKCE、动态注册、客户端 ID 元数据文档、`client_credentials`、`private_key_jwt`、Cross-App Access、DPoP
 - 扩展：Tasks、Skills、Events（轮询、推送、webhook）
 
+## 安装
+
+通过 [JitPack](https://jitpack.io/#rikkahub/mcp4k) 发布，字节码目标为 JVM 17，Android 最低 API 24：
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+
+// build.gradle.kts
+dependencies {
+    implementation("com.github.rikkahub.mcp4k:mcp4k:0.1.0")
+}
+```
+
 ## 快速开始
 
 `HttpClient` 由应用提供并负责关闭，需自带引擎（如 CIO、OkHttp、Darwin）：
@@ -122,6 +141,8 @@ for (skill in skills.list().skills) println(skills.read(skill).body)
 ./kotlin build -p jvm
 ./kotlin test --platform jvm
 ```
+
+发布到本机 Maven 仓库：`./kotlin publish -m mcp4k mavenLocal`。发布新版本时推送与版本号同名的 tag，JitPack 会按 `jitpack.yml` 构建。
 
 `conformance/` 是供[官方一致性套件](https://github.com/modelcontextprotocol/conformance)驱动的测试客户端：
 

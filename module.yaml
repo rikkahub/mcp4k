@@ -21,3 +21,26 @@ settings:
       version: 1.13.0
   android:
     namespace: mcp4k
+  jvm:
+    release: 17
+  publishing:
+    enabled: true
+    group: com.github.rikkahub.mcp4k
+    artifactId: mcp4k
+    version: 0.1.0
+    publishSources: true
+    pom:
+      name: mcp4k
+      description: Kotlin Multiplatform client for the Model Context Protocol
+      url: https://github.com/rikkahub/mcp4k
+      licenses:
+        - name: Apache-2.0
+          url: https://www.apache.org/licenses/LICENSE-2.0.txt
+      scm:
+        url: https://github.com/rikkahub/mcp4k
+
+repositories:
+  - id: mavenLocal
+    url: mavenLocal
+    publish: true
+    resolve: false

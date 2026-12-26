@@ -1,0 +1,9 @@
+# 用仓库自带的 Kotlin Toolchain 构建，它会自行下载所需的 JDK 与 Android SDK。
+# 模块名取自目录名，因此先复制到名为 mcp4k 的目录；发布失败时工具链可能仍返回 0，所以最后检查产物。
+install:
+  - >-
+    rm -rf /tmp/publish && mkdir -p /tmp/publish && cp -R . /tmp/publish/mcp4k && cd /tmp/publish/mcp4k
+    && sed -i "s/^    version: .*/    version: $VERSION/" module.yaml
+    && ./kotlin publish -m mcp4k mavenLocal
+    && test -f "$HOME/.m2/repository/com/github/rikkahub/mcp4k/mcp4k-android/$VERSION/mcp4k-android-$VERSION.aar"
+    && test -f "$HOME/.m2/repository/com/github/rikkahub/mcp4k/mcp4k/$VERSION/mcp4k-$VERSION.module"
