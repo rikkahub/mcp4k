@@ -1,0 +1,23 @@
+product:
+  type: kmp/lib
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64]
+
+dependencies:
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0: exported
+  - org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0: exported
+  - io.ktor:ktor-client-core:3.6.3: exported
+  - io.github.optimumcode:json-schema-validator:0.5.5
+  - dev.whyoleg.cryptography:cryptography-core:0.6.0
+  - dev.whyoleg.cryptography:cryptography-provider-optimal:0.6.0
+
+test-dependencies:
+  - org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0
+  - io.ktor:ktor-client-mock:3.6.3
+
+settings:
+  kotlin:
+    serialization:
+      format: json
+      version: 1.13.0
+  android:
+    namespace: mcp4k
