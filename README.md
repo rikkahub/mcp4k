@@ -1,5 +1,8 @@
 # mcp4k
 
+[![JitPack](https://jitpack.io/v/rikkahub/mcp4k.svg)](https://jitpack.io/#rikkahub/mcp4k)
+[![License](https://img.shields.io/github/license/rikkahub/mcp4k)](LICENSE)
+
 [Model Context Protocol](https://modelcontextprotocol.io) 的 Kotlin Multiplatform **客户端**，能力对齐官方 TypeScript SDK（`@modelcontextprotocol/client` 2.6）。
 
 - 平台：JVM、Android、iOS（arm64 真机与模拟器）
@@ -10,7 +13,7 @@
 
 ## 安装
 
-通过 [JitPack](https://jitpack.io/#rikkahub/mcp4k) 发布，字节码目标为 JVM 17，Android 最低 API 24：
+通过 [JitPack](https://jitpack.io/#rikkahub/mcp4k) 发布，字节码目标为 JVM 17，Android 最低 API 24。把 `<version>` 换成上方 Badge 显示的最新版本：
 
 ```kotlin
 // settings.gradle.kts
@@ -23,7 +26,7 @@ dependencyResolutionManagement {
 
 // build.gradle.kts
 dependencies {
-    implementation("com.github.rikkahub.mcp4k:mcp4k:0.1.0")
+    implementation("com.github.rikkahub.mcp4k:mcp4k:<version>")
 }
 ```
 
